@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Eğitmen Yönetim Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="m-ust-navigasyon">
+        <span style="color: white; font-weight: bold; padding: 5px;">Yönetim Paneli</span>
+        <a class="m-nav-link" href="index.html">Siteden Çıkış Yap</a>
+    </nav>
+
+    <div class="m-kurs-formu-kutu" style="margin-top: 30px;">
+        <h2 style="color: #800080; margin-bottom: 15px;">Yeni Kurs Programı Ekle</h2>
+        <form id="m-kurs-ekle-form">
+            <label>Kurs Adı:</label><br>
+            <input type="text" id="m_kurs_adi" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
+            <label>Kurs Ücreti (TL):</label><br>
+            <input type="number" id="m_fiyat" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
+            <button type="submit" style="padding:10px 25px; background:#800080; color:white; border:none; cursor:pointer;">Sisteme Tanımla</button>
+        </form>
+    </div>
+
+    <div class="m-kurs-formu-kutu">
+        <h2 style="color: #800080; margin-bottom: 15px;">Mevcut Kurs Listesi (Yönetim)</h2>
+        <div id="m-kurs-listeleme-alani">
+            <p>Kurslar yükleniyor...</p>
+        </div>
+    </div>
+
+    <script>
+        // Sayfa açılır açılmaz oturum kontrolü tetiklenir
+        fetch('/m-oturum-kontrol')
+            .then(res => res.json())
+            .then(data => {
+                if(!data.girisYapildi) {
+                    alert('Hocam bu sayfaya girmek için önce giriş yapmalısınız!');
+                    window.location.href = 'm-giris.html';
+                } else {
+                    mKurslariGetir();
+                }
+            })
+            .catch(hata => console.error("Oturum kontrol hatası:", hata));
+
+        // Veritabanındaki kursları GET API ile çeken fonksiyon
+        function mKurslariGetir() {
+            fetch('/api/251109042/kurslar')
+                .then(res => res.json())
+                .then(kurslar => {
+                    let kutu = document.getElementById('m-kurs-listeleme-alani');
+                    kutu.innerHTML = '';
+                    
+                    if(!kurslar || kurslar.length === 0) {
+                        kutu.innerHTML = '<p>Şu an sistemde aktif kurs bulunmuyor.</p>';
+                        return;
+                    }
+                    
+                    kurslar.forEach(kurs => {
+                        kutu.innerHTML += `
+                            <div style="padding:10px; border-bottom:1px solid #dfb3df; display:flex; justify-content:space-between; align-items:center;">
+                                <span><strong>${kurs.m_kurs_adi}</strong> - ${kurs.m_fiyat} TL</span>
+                                <button onclick="mKursSil('${kurs._id}')" style="background:red; color:white; border:none; padding:5px 10px; cursor:pointer;">Sistemden Kaldır</button>
+                            </div>
+                        `;
+                    });
+                })
+                .catch(hata => console.error("Listeleme hatası:", hata));
+        }
+
+        // Yeni Kurs Ekleme (POST)
+        document.getElementById('m-kurs-ekle-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const m_kurs_adi = document.getElementById('m_kurs_adi').value;
+            const m_fiyat = document.getElementById('m_fiyat').value;
+
+            fetch('/api/251109042/kurslar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ m_kurs_adi, m_fiyat })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.durum === 'ok') {
+                    alert('Kurs başarıyla eklendi!');
+                    document.getElementById('m-kurs-ekle-form').reset();
+                    mKurslariGetir();
+                } else {
+                    alert('Ekleme başarısız: ' + data.mesaj);
+                }
+            })
+            .catch(hata => console.error("Ekleme hatası:", hata));
+        });
+
+        // Kurs Sisteminden Silme (DELETE)
+        function mKursSil(id) {
+            if(confirm('Bu kursu silmek istediğinize emin misiniz hocam?')) {
+                fetch(`/api/251109042/kurslar/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.durum === 'ok') {
+                        alert('Kurs başarıyla silindi.');
+                        mKurslariGetir();
+                    } else {
+                        alert('Silme başarısız: ' + data.mesaj);
+                    }
+                })
+                .catch(hata => console.error("Silme hatası:", hata));
+            }
+        }
+    </script>
+</body>
+</html>

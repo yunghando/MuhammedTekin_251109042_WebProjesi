@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Eğitmen Giriş Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="m-kurs-formu-kutu" style="margin-top:80px;">
+        <h2>Eğitmen Giriş Yap</h2>
+        <form action="/m-giris" method="POST">
+            <label>E-Posta Adresiniz:</label><br>
+            <input type="email" name="m_eposta" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
+            <label>Şifreniz:</label><br>
+            <input type="password" name="m_sifre" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
+            <button type="submit" style="padding:10px 20px; background:#800080; color:white; border:none; cursor:pointer;">Sisteme Giriş</button>
+        </form>
+        
+        <hr style="margin:25px 0; border:1px solid #dfb3df;">
+        
+        <h2>Yeni Eğitmen Hesabı Oluştur</h2>
+        <form action="/m-kayit" method="POST">
+            <label>E-Posta:</label><br>
+            <input type="email" name="m_eposta" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
+            <label>Şifre:</label><br>
+            <input type="password" name="m_sifre" required style="width:100%; padding:8px; margin-top:5px;"><br><br>
+            <button type="submit" style="padding:10px 20px; background:indigo; color:white; border:none; cursor:pointer;">Kayıt Ol</button>
+        </form>
+    </div>
+</body>
+</html> 

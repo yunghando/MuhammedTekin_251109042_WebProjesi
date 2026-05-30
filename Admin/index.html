@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>MT Akademi - Online Kurs Platformu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="m-ust-navigasyon">
+        <a class="m-nav-link" href="index.html">Eğitim Anasayfa</a>
+        <a class="m-nav-link" href="#m-kurslar-listesi">Kurs Programlarımız</a>
+        <a class="m-nav-link" href="#m-kayit-form">Ön Başvuru</a>
+        <a class="m-nav-link" href="m-giris.html" style="color: #dfb3df;"><i class="fas fa-lock"></i> Eğitmen Girişi</a>
+    </nav>
+
+    <header class="m-kapak-alani">
+        <div class="m-karsilama-yazisi">
+            <h1>Geleceğinizi Yazılımla Şekillendirin</h1>
+        </div>
+    </header>
+
+    <main id="m-kurslar-listesi">
+        <h2 style="text-align:center; margin-top:30px; color:#800080;">Popüler Eğitim Paketleri</h2>
+        <table class="m-kurs-tablosu">
+            <thead>
+                <tr><th>Eğitim Adı</th><th>Süre</th><th>Ücret</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Sıfırdan İleri Seviye Web Geliştirme</td><td>12 Hafta</td><td>2.500 TL</td></tr>
+                <tr><td>Python ile Yapay Zeka ve Veri Bilimi</td><td>10 Hafta</td><td>3.000 TL</td></tr>
+                <tr><td>Node.js ile Fullstack Mimari</td><td>8 Hafta</td><td>2.200 TL</td></tr>
+                <tr><td>MySQL ve Veritabanı Yönetimi</td><td>6 Hafta</td><td>1.500 TL</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <section style="display:flex; justify-content:space-around; margin: 40px auto; width:85%;">
+        <iframe width="480" height="280" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+        <iframe src="https://maps.google.com/maps?q=Maltepe,Istanbul&t=&z=13&ie=UTF8&iwloc=&output=embed" width="480" height="280" style="border:0;" allowfullscreen=""></iframe>
+    </section>
+
+    <section id="m-kayit-form" class="m-kurs-formu-kutu">
+        <h2>Eğitim Bilgi ve Ön Başvuru Formu</h2>
+        <form action="#" method="POST">
+            <p>Daha önce herhangi bir yazılım eğitimi aldınız mı?</p>
+            <input type="radio" id="m-tecrube-evet" name="m_tecrube" value="evet"> <label for="m-tecrube-evet">Evet, aldım.</label><br>
+            <input type="radio" id="m-tecrube-hayir" name="m_tecrube" value="hayir"> <label for="m-tecrube-hayir">Hayır, ilk defa başlayacağım.</label>
+
+            <p style="margin-top:15px;">Katılmak İstediğiniz Dönem:</p>
+            <select name="m_donem" style="padding:5px; width:100%;">
+                <option value="yaz-donemi">Temmuz - Ağustos Yaz Dönemi</option>
+                <option value="guz-donemi">Ekim - Kasım Güz Dönemi</option>
+            </select>
+            <button type="submit" style="display:block; margin-top:20px; padding:10px 20px; background:#800080; color:white; border:none; cursor:pointer;">Başvuruyu Tamamla</button>
+        </form>
+    </section>
+
+    <footer style="background:#800080; color:white; text-align:center; padding:25px;">
+        <p><i class="fas fa-user-graduate"></i> Muhammed Tekin Akademi | <i class="fas fa-envelope"></i> muhammed.tekin@example.com</p>
+        <p style="margin-top:5px; font-size:12px;">© 2026 Tüm Hakları Saklıdır. Öğrenci No: 251109042</p>
+    </footer>
+
+</body>
+</html>
